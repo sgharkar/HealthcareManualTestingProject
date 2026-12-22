@@ -1,0 +1,183 @@
+{
+  "info": {
+    "_postman_id": "9b19dbe4-7d9a-4c70-9f65-3a66b9e7f001",
+    "name": "Healthcare Claims API - CRUD Examples",
+    "description": "Practice collection for GET, POST, PUT, PATCH and DELETE. Replace the placeholder baseUrl and endpoint paths with your authorized healthcare test API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://api.example.com/v1"
+    },
+    {
+      "key": "claimId",
+      "value": "10001"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET - Get claim",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/claims/{{claimId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+              "const data = pm.response.json();",
+              "pm.test('Response contains claimId', () => pm.expect(data).to.have.property('claimId'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST - Create claim",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/claims",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"memberId\": 10001,\n  \"providerId\": 501,\n  \"claimDate\": \"2026-12-20\",\n  \"claimAmount\": 12500.0,\n  \"diagnosisCode\": \"J06.9\",\n  \"claimStatus\": \"SUBMITTED\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Created status is returned', () => pm.expect(pm.response.code).to.be.oneOf([200, 201]));",
+              "const data = pm.response.json();",
+              "pm.test('Response contains claim identifier', () => pm.expect(data).to.have.property('claimId'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PUT - Replace claim",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/claims/{{claimId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"memberId\": 10001,\n  \"providerId\": 501,\n  \"claimDate\": \"2026-12-20\",\n  \"claimAmount\": 13000.0,\n  \"diagnosisCode\": \"J06.9\",\n  \"claimStatus\": \"SUBMITTED\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('PUT returns success', () => pm.expect(pm.response.code).to.be.oneOf([200, 204]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "PATCH - Update claim status",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/claims/{{claimId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"claimStatus\": \"UNDER_REVIEW\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('PATCH returns success', () => pm.expect(pm.response.code).to.be.oneOf([200, 204]));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE - Delete claim",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/claims/{{claimId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('DELETE returns success', () => pm.expect(pm.response.code).to.be.oneOf([200, 202, 204]));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
